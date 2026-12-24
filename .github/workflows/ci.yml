@@ -1,5 +1,5 @@
 
-name: Wisecow CI Pipeline
+name: Wisecow CI-CD Pipeline
 
 on:
   push:
@@ -35,3 +35,20 @@ jobs:
           tags: |
             kapilkumbhare/wisecow:latest
             kapilkumbhare/wisecow:${{ github.sha }}
+
+  deploy:
+    name: Deploy to Kubernetes
+    needs: build-and-push
+    runs-on: self-hosted
+
+    steps:
+      - name: Update Kubernetes Deployment
+        run: |
+          kubectl set image deployment/wisecow-deployment \
+            wisecow=docker.io/kapilkumbhare/wisecow:${{ github.sha }}
+
+      - name: Verify Deployment Rollout
+        run: |
+          kubectl rollout status deployment/wisecow-deployment --timeout=180s
+          kubectl get pods -o wide
+
