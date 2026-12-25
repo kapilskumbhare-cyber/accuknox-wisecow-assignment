@@ -1,2 +1,9 @@
 actions-runner/
 tls/
+
+# Monitoring logs
+logs/*.log
+
+# Temporary files
+*.tmp
+*.bak
