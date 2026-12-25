@@ -1,0 +1,17 @@
+# Runtime logs
+logs/*.log
+
+# Backup scripts
+*-backup.sh
+*-backup.env
+
+# Temporary files
+*.tmp
+*.swp
+
+# Monitoring logs
+logs/*.log
+
+# Temporary files
+*.tmp
+*.bak
